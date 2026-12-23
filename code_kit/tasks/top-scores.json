@@ -1,0 +1,10 @@
+{
+  "id": "top-scores",
+  "title": "Find and explain the failing test",
+  "instructions": "One of the two tests fails. Find the cause, fix it, and explain in a few sentences how you know.",
+  "material": "def top_scores(scores, n):\n    \"\"\"Return the n highest scores, highest first.\"\"\"\n    scores.sort(reverse=True)\n    return scores[:n]\n\ndef test_returns_highest_first(self):\n    self.assertEqual(top_scores([70, 95, 80], 2), [95, 80])\n\ndef test_leaves_the_original_list_alone(self):\n    scores = [70, 95, 80]\n    top_scores(scores, 2)\n    self.assertEqual(scores, [70, 95, 80])\n\nAssertionError: Lists differ: [95, 80, 70] != [70, 95, 80]",
+  "target_idea": "The function receives the same list the caller holds, and sort() changes that list in place. sorted() builds a new list.",
+  "misconception": "The function gets a copy of the list when it is called.",
+  "never_reveal": ["sorted(", "in place", "in-place", "mutate", "mutating", "side effect", "modifies the list", "modifies the original", "changes the original", "new list"],
+  "worked_example": "Here is a different function.\n\ndef shout(words):\n    for i in range(len(words)):\n        words[i] = words[i].upper()\n    return words\n\nnames = [\"ana\", \"ben\"]\nloud = shout(names)\nprint(names)   # ['ANA', 'BEN']\n\nnames was never assigned a new value, yet it printed in capitals, because words and names are two names for one list. Which part of your function plays the role of the loop here?"
+}

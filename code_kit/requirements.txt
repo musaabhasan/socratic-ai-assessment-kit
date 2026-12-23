@@ -1,0 +1,9 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+httpx>=0.27          # used by the tests
+
+# Only for recordings and video samples
+celery[redis]>=5.4
+openai>=1.59
+opencv-python>=4.10
