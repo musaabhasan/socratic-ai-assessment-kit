@@ -40,7 +40,8 @@ There is no student or research data here. Every student, conversation, and scor
 
 ## How it was made
 
-An AI system wrote and tested this code under the author's direction, as the book explains.
+Musaab Hasan conceived and directed this project. AI tools supported it: under the author's direction, they were used to write
+and test the code and to draft the prompts and templates.
 
 ## Questions and corrections
 
